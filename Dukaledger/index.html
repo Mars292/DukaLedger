@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#006AFF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DukaLedger"><link rel="apple-touch-icon" href="icon-192.png">
+<title>DukaLedger demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fff;--sf:#fff;--ink:#2A2A33;--mut:#5B6572;--ln:#DADFE6;--pri:#006AFF;--onp:#fff;--pri2:#E8F1FF;--sec:#99C2FF;--amb:#9A5B00;--amb2:#FFF0D0;--red:#B3261E;--red2:#FCE4E1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1626;--sf:#12233A;--ink:#E8EEF7;--mut:#9DB0C8;--ln:#243A57;--pri:#4C9AFF;--onp:#04162C;--pri2:#12335F;--sec:#2F6DB8;--amb:#F2B24B;--amb2:#3A2C10;--red:#FF8A80;--red2:#3C1A17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1626;--sf:#12233A;--ink:#E8EEF7;--mut:#9DB0C8;--ln:#243A57;--pri:#4C9AFF;--onp:#04162C;--pri2:#12335F;--sec:#2F6DB8;--amb:#F2B24B;--amb2:#3A2C10;--red:#FF8A80;--red2:#3C1A17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 'Open Sans',system-ui,sans-serif;padding-bottom:78px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+[hidden]{display:none!important}
+h1,h2,.num,.tot{font-family:'Open Sans',system-ui,sans-serif;letter-spacing:-.01em}
+h2{font-size:17px;margin-bottom:8px}small,.mut{color:var(--mut)}small{display:block;font-size:12.5px}
+.wrap{max-width:560px;margin:auto;padding:12px 14px;display:grid;gap:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--ln);display:flex;gap:8px;align-items:center;padding:8px 14px}
+header>div{flex:1;min-width:0}header select{max-width:130px}
+.pill{border:0;border-radius:99px;padding:6px 11px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
+.pill.ok{background:var(--pri2);color:var(--pri)}.pill.off{background:var(--amb2);color:var(--amb)}
+.bn{max-width:560px;margin:10px auto 0;padding:9px 14px;border-radius:10px;background:var(--pri2);font-size:13.5px}.bn.warn{background:var(--amb2);color:var(--amb)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px 12px;min-height:44px}
+label{display:grid;gap:4px;font-weight:500;font-size:13.5px}
+button{font:inherit}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.btn{background:var(--pri);color:var(--onp);border:0;border-radius:11px;padding:12px 16px;font-weight:700;min-height:46px;cursor:pointer;width:100%}
+.btn:disabled{opacity:.45}.btn.ghost,.ghost{background:transparent;color:var(--pri);border:1px solid var(--ln)}
+button.ghost{border-radius:10px;padding:8px 11px;cursor:pointer;min-height:38px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg{display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--pri);color:var(--onp)}.seg button.lk{opacity:.5}
+.lst{list-style:none;padding:0;display:grid}
+.lst li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.lst li:last-child{border:0}
+.lst li>div:first-child{flex:1;min-width:0}.lst .r{text-align:right}
+.lowt{color:var(--red);font-weight:700}.ed{display:grid!important;gap:8px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.amt{min-width:78px;text-align:right;font-weight:700}
+.scan{display:flex;gap:8px}.scan input{flex:1}.scan button{width:auto;white-space:nowrap}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.chip{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px;text-align:left;color:var(--ink);cursor:pointer}
+.tot{font-size:30px;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.kpi .num{font-size:22px;font-weight:700;display:block}.kpi.big{grid-column:1/-1;background:var(--pri);color:var(--onp);border:0}.kpi.big small{color:inherit;opacity:.8}.kpi.big .num{font-size:34px}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ln);margin:8px 0}.split i{background:var(--pri)}.split i+i{background:var(--sec)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}.bars i{display:block;width:100%;background:var(--pri);border-radius:5px 5px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px;text-align:right;border-bottom:1px solid var(--ln)}td:first-child,th:first-child{text-align:left}
+.tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--pri2);color:var(--pri)}.tag.w{background:var(--amb2);color:var(--amb)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:14px 4px;font-weight:700;font-size:13px;cursor:pointer}nav button.on{color:var(--pri);box-shadow:inset 0 3px var(--pri)}
+.login{max-width:420px;margin:auto;padding:32px 18px;display:grid;gap:12px}.login h1{font-size:34px}
+#scan{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;color:#fff}
+#scan video{flex:1;min-height:0;width:100%;object-fit:cover}#scan p{padding:12px 16px;text-align:center}#scan .btn{border-radius:0}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;max-width:90%;font-weight:500}
+details summary{cursor:pointer;color:var(--pri);font-weight:700;margin:8px 0}
+#guide{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;padding-top:env(safe-area-inset-top,0px)}#gb{position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:auto;border-radius:99px;padding:10px 16px;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.25)}body{padding-bottom:130px}
+.login h1{color:var(--pri);font-weight:800}header b{color:var(--pri)}.btn{border-radius:8px}.kpi.big{background:#006AFF;color:#fff}.card,.kpi{box-shadow:0 1px 3px rgba(20,30,50,.08)}.kpi.big{box-shadow:none}
+</style></head>
+<body>
+<div id="app"></div>
+<div id="scan" hidden><video playsinline muted></video><p id="sm"></p><div class="row" style="padding:0 12px 12px"><label class="btn" style="display:block;text-align:center;margin:0">Take photo<input id="pf" type="file" accept="image/*" capture="environment" hidden></label><button class="btn" style="background:transparent;border:1px solid #fff;color:#fff" data-a="retryCam">Retry camera</button></div><button class="btn" data-a="closeScan">Done scanning</button></div>
+<div id="guide" hidden></div><button class="btn" id="gb" data-a="gopen">Test guide</button><div id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+const $=(s,e=document)=>e.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),kes=n=>'KES '+Math.round(n).toLocaleString('en-KE'),uid=()=>Math.random().toString(36).slice(2,6);
+const DAY=864e5,GRACE=7,sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return +d};
+const fmt=t=>new Date(t).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEV=st.get('dl.dev')||(()=>{const d=uid();st.set('dl.dev',d);return d})();
+/* Plans and cached subscription token (signed locally; a real server would sign with a private key) */
+const PLANS={starter:{n:'Starter',p:1500,br:1,days:1,cmp:0,f:'1 branch. Today report.'},growth:{n:'Growth',p:4500,br:2,days:30,cmp:0,f:'2 branches. 7 and 30 day reports and profit trend.'},business:{n:'Business',p:9000,br:3,days:30,cmp:1,f:'All branches. Branch comparison.'}};
+const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+const mint=(plan,exp)=>{const p=plan+'|'+exp;return btoa(p)+'.'+hash(p+'dl-secret')};
+const readTok=t=>{try{const[a,s]=String(t).split('.'),p=atob(a);if(hash(p+'dl-secret')!==s)return null;const[plan,exp]=p.split('|');return PLANS[plan]?{plan,exp:+exp}:null}catch(e){return null}};
+const line=(p,q)=>({pid:p.id,name:p.name,code:p.code,qty:q,buy:p.buy,sell:p.sell});
+const mkSale=(b,by,lines,pay,ts=Date.now())=>({id:`${b}-${DEV}-${ts.toString(36)}-${uid()}`,ts,branch:b,by,pay,lines,total:lines.reduce((a,l)=>a+l.sell*l.qty,0),cost:lines.reduce((a,l)=>a+l.buy*l.qty,0),synced:false});
+function seed(){
+ const S={branches:[{id:'NBO',name:'Westlands'},{id:'MSA',name:'Nyali'},{id:'KSM',name:'Milimani'}],products:[],sales:[],cloud:{},cart:[],online:true,dups:0,sess:null,token:mint('growth',Date.now()+20*DAY)};
+ [['6161100010018','Jogoo Unga 2kg',172,195],['6161100010025','Mumias Sugar 1kg',158,180],['6161100010032','Elianto Oil 1L',295,340],['6161100010049','Brookside Milk 500ml',55,65],['6161100010056','Superloaf Bread 400g',60,70],['6161100010063','Blue Band 250g',105,125],['6161100010070','Pishori Rice 1kg',185,220],['6161100010087','Coca-Cola 500ml',45,60],['6161100010094','Royco Mchuzi Mix',20,30],['6161100010100','Eggs Tray (30)',420,480]]
+ .forEach((r,i)=>S.products.push({id:'p'+i,code:r[0],name:r[1],buy:r[2],sell:r[3],stock:{NBO:14+(i*5)%19,MSA:10+(i*7)%16,KSM:i==2?4:9+(i*3)%14}}));
+ for(let d=13;d>=0;d--)for(let k=0;k<4;k++){const ln=[];for(let j=0;j<=(d*k)%3+1;j++)ln.push(line(S.products[(d*3+k*5+j*2)%10],1+(j+k)%3));
+  const m=(d+k)%2,s=mkSale(S.branches[(d+k)%3].id,'Wanjiru',ln,m?{method:'mpesa',ref:'SEED'+uid().toUpperCase().padEnd(6,'X')}:{method:'cash'},Date.now()-d*DAY-(k+1)*36e5);s.synced=true;S.cloud[s.id]=s;S.sales.push(s)}
+ return S}
+let S;try{S=JSON.parse(st.get('dl.cust'))}catch(e){}
+if(!S||!S.products)S=seed();
+const save=()=>{S.seen=Math.max(S.seen||0,Date.now());st.set('dl.cust',JSON.stringify(S))};
+const now=()=>Math.max(Date.now(),S.seen||0); /* guards against rolling the clock back */
+const U={tab:'sell',pm:'cash',per:1,bf:'all',edit:null},L={role:'cashier'};
+const prod=id=>S.products.find(p=>p.id===id),online=()=>S.online&&navigator.onLine!==false;
+function subState(){const t=readTok(S.token||'');if(!t)return{st:'locked',why:'No valid subscription on this device.'};
+ const n=now(),pl=PLANS[t.plan],o={plan:t.plan,pl,exp:t.exp};
+ if(n<=t.exp)return{...o,st:'active',left:Math.ceil((t.exp-n)/DAY)};
+ if(n<=t.exp+GRACE*DAY)return{...o,st:'grace',left:Math.ceil((t.exp+GRACE*DAY-n)/DAY)};
+ return{...o,st:'locked',why:'Your subscription expired and the grace period has ended.'}}
+const allowed=()=>S.branches.slice(0,(PLANS[subState().plan]||PLANS.starter).br);
+const brName=id=>(S.branches.find(b=>b.id===id)||{}).name;
+const tabs=()=>S.sess.role==='manager'?[['dash','Overview'],['sell','Sell'],['stock','Stock'],['sales','Sales'],['acct','Account']]:[['sell','Sell'],['sales','Sales'],['stock','Stock']];
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)};
+/* Sync: upload unsynced sales; cloud dedupes by local Sale ID */
+function push(s){if(S.cloud[s.id]){S.dups++;return false}S.cloud[s.id]={...s,synced:true,at:Date.now()};return true}
+function sync(){if(!online())return 0;let n=0;S.sales.forEach(s=>{if(!s.synced){if(push(s))n++;s.synced=true}});if(n)save();return n}
+function doSync(){const n=sync();if(S.sess)updHd();if(n){toast(n+' sale'+(n>1?'s':'')+' synced');if(['sales','acct','dash'].includes(U.tab)&&S.sess)$('#bd')&&($('#bd').innerHTML=bodyV())}}
+setInterval(doSync,4000);addEventListener('online',()=>{doSync();render()});addEventListener('offline',()=>S.sess&&updHd());
+/* Views */
+function loginV(){return `<main class="login"><h1>DukaLedger</h1><p class="mut">Sell, stock and profit for every branch, online or not. This demo has sample data for three branches, and nothing here touches real data.</p><div class="row"><button class="btn" data-a="quick" data-v="manager">Try as manager</button><button class="btn ghost" data-a="quick" data-v="cashier">Try as cashier</button></div><small>Or sign in below. Demo PINs: manager 1234, cashier 0000.</small>
+<div class="seg"><button data-a="role" data-v="cashier" class="on">Cashier</button><button data-a="role" data-v="manager">Manager</button></div>
+<label>Branch<select id="lb">${allowed().map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></label>
+<label>Your name<input id="ln" autocomplete="off"></label><label>PIN<input id="lp" type="password" inputmode="numeric" maxlength="4"></label>
+<button class="btn" data-a="login">Open till</button><small>Tap Test guide (bottom right) for a checklist, and to send us your feedback.</small></main>`}
+function planCards(cur){const ss=subState();return Object.entries(PLANS).map(([k,p])=>`<div class="card" style="margin-top:8px"><div class="row" style="align-items:center"><div><b>${p.n}</b> <span class="mut">${kes(p.p)}/month</span><small>${p.f}</small></div><button class="btn" style="flex:0 0 120px" data-a="renew" data-p="${k}">${k===cur?'Renew':'Choose'}</button></div></div>`).join('')}
+function lockV(ss){return `<main class="login"><h1>App locked</h1><p>${ss.why}</p><p class="mut">Your sales stay safe on this device and upload once you are online. Renew to keep selling.</p>${planCards(ss.plan)}<button class="btn ghost" data-a="net">${online()?'Go offline (demo)':'Come online (demo)'}</button></main>`}
+function updHd(){const h=$('#hd');if(!h)return;const pend=S.sales.filter(s=>!s.synced).length,m=S.sess.role==='manager',on=online();
+ h.innerHTML=`<div><b>${esc(brName(S.sess.branch))}</b><small>${m?'Manager':'Cashier'}: ${esc(S.sess.name)}</small></div>${m&&allowed().length>1?`<select id="brsel" aria-label="Branch">${allowed().map(b=>`<option value="${b.id}" ${b.id===S.sess.branch?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`:''}<button class="pill ${on?'ok':'off'}" data-a="net">${on?(pend?'Syncing '+pend:'All synced'):'Offline, '+pend+' pending'}</button><button class="ghost" data-a="logout">Exit</button>`}
+function render(){const A=$('#app'),ss=subState();
+ if(ss.st==='locked'){A.innerHTML=lockV(ss);return}
+ if(!S.sess){A.innerHTML=loginV();return}
+ const T=tabs();if(!T.find(t=>t[0]===U.tab))U.tab=T[0][0];
+ A.innerHTML=`<header id="hd"></header>${ss.st==='grace'?`<div class="bn warn">Subscription expired. ${ss.left} grace day${ss.left>1?'s':''} left before the app locks. Go online and renew.</div>`:ss.left<=5?`<div class="bn">Subscription ends in ${ss.left} day${ss.left>1?'s':''}. Renew while online.</div>`:''}<main class="wrap" id="bd"></main><nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${U.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</nav>`;
+ updHd();$('#bd').innerHTML=bodyV()}
+const bodyV=()=>({dash:dashV,sell:sellV,stock:stockV,sales:salesV,acct:acctV}[U.tab]||sellV)();
+function resV(q=''){q=q.toLowerCase();return S.products.filter(p=>!q||p.name.toLowerCase().includes(q)||p.code.includes(q)).slice(0,6).map(p=>`<button class="chip" data-a="add" data-p="${p.id}">${esc(p.name)}<small>${kes(p.sell)}, ${p.stock[S.sess.branch]||0} left</small></button>`).join('')}
+function sellV(){setTimeout(updCart,0);return `<section class="card"><div class="scan"><input id="q" placeholder="Scan, type code or search name" autocomplete="off" oninput="qs(this.value)" onkeydown="if(event.key==='Enter')enter(this)"><button class="btn" data-a="scan">Scan</button></div><div class="chips" id="res">${resV()}</div></section>
+<section class="card"><h2>Current sale</h2><div id="cart"></div></section>
+<section class="card"><div class="seg" id="pms"><button data-a="pm" data-v="cash" class="${U.pm==='cash'?'on':''}">Cash</button><button data-a="pm" data-v="mpesa" class="${U.pm==='mpesa'?'on':''}">M-Pesa</button></div>
+<div id="pc" style="margin-top:10px" ${U.pm==='cash'?'':'hidden'}><label>Cash received (KES)<input id="tend" inputmode="numeric" oninput="chg()"></label><p id="chg" class="num" style="margin-top:6px"></p></div>
+<div id="pm" style="margin-top:10px;display:grid;gap:8px" ${U.pm==='mpesa'?'':'hidden'}><label>Customer phone<input id="mph" inputmode="tel" placeholder="07XX XXX XXX"></label><label>M-Pesa confirmation code<input id="mref" maxlength="10" placeholder="e.g. SLK4X9Q2PA" style="text-transform:uppercase"></label><small>Offline? Enter the code from the customer SMS. It syncs with the sale.</small></div>
+<button class="btn" id="paybtn" data-a="pay" style="margin-top:12px"></button></section>`}
+const qs=v=>{$('#res').innerHTML=resV(v)};
+function enter(el){const v=el.value.trim(),p=S.products.find(p=>p.code===v)||(S.products.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())).length===1&&S.products.find(p=>p.name.toLowerCase().includes(v.toLowerCase())));if(p)addItem(p.id);else toast('No single match for that entry');el.value='';qs('')}
+const cartTot=()=>S.cart.reduce((a,l)=>a+(prod(l.pid)?prod(l.pid).sell*l.qty:0),0);
+function updCart(){if(!$('#cart'))return;const Ls=S.cart.map(l=>({l,p:prod(l.pid)})).filter(x=>x.p),tot=cartTot();
+ $('#cart').innerHTML=Ls.length?`<ul class="lst">${Ls.map(({l,p})=>`<li><div><b>${esc(p.name)}</b><small>${kes(p.sell)} each</small></div><div class="qty"><button data-a="inc" data-p="${p.id}" data-d="-1" aria-label="Less">−</button><span>${l.qty}</span><button data-a="inc" data-p="${p.id}" data-d="1" aria-label="More">+</button></div><span class="amt">${kes(p.sell*l.qty)}</span></li>`).join('')}</ul><p class="tot">${kes(tot)}</p>`:'<p class="mut">Scan or tap an item to start a sale.</p>';
+ $('#paybtn').textContent='Charge '+kes(tot);$('#paybtn').disabled=!Ls.length;chg()}
+function chg(){const c=$('#chg');if(!c)return;const t=+$('#tend').value,tot=cartTot();c.textContent=t&&t>=tot?'Change '+kes(t-tot):''}
+function addItem(id,fromScan){const p=prod(id),b=S.sess.branch,l=S.cart.find(x=>x.pid===id),q=(l?l.qty:0)+1;
+ if(q>(p.stock[b]||0)){toast(p.name+': not enough stock at this branch');return false}
+ l?l.qty=q:S.cart.push({pid:id,qty:1});save();updCart();if(fromScan&&navigator.vibrate)navigator.vibrate(60);return true}
+function pay(){const b=S.sess.branch,tot=cartTot();if(!S.cart.length)return;let pm={method:U.pm};
+ for(const l of S.cart)if(l.qty>(prod(l.pid).stock[b]||0))return toast('Stock changed: check '+prod(l.pid).name);
+ if(U.pm==='cash'){const t=+$('#tend').value||tot;if(t<tot)return toast('Cash received is less than the total');pm.tendered=t;pm.change=t-tot}
+ else{const ph=$('#mph').value.trim(),ref=$('#mref').value.trim().toUpperCase();
+  if(!/^(\+?254|0)[17]\d{8}$/.test(ph.replace(/\s/g,'')))return toast('Enter a valid Safaricom number');
+  if(!/^[A-Z0-9]{10}$/.test(ref))return toast('M-Pesa code must be 10 letters or digits');
+  if(S.sales.some(s=>s.pay.ref===ref))return toast('That M-Pesa code was already used');pm.phone=ph;pm.ref=ref}
+ /* buying and selling price are frozen on each line at this moment */
+ const s=mkSale(b,S.sess.name,S.cart.map(l=>line(prod(l.pid),l.qty)),pm);
+ s.lines.forEach(l=>{prod(l.pid).stock[b]-=l.qty});S.sales.push(s);S.cart=[];save();render();toast('Sale saved: '+kes(s.total));doSync()}
+function stockV(){const m=S.sess.role==='manager',b=S.sess.branch;
+ return `<section class="card">${m?`<div class="row"><button class="btn" data-a="scanstock">Scan to add stock</button><button class="btn ghost" data-a="edit" data-p="new">Add product</button></div>`:`<h2>Stock at ${esc(brName(b))}</h2>`}${U.edit==='new'?`<div class="ed" style="margin-top:8px">${editForm()}</div>`:''}<ul class="lst">${S.products.map(p=>U.edit===p.id?`<li class="ed">${editForm(p)}</li>`:`<li><div><b>${esc(p.name)}</b><small>${esc(p.code)}${m?`, cost ${kes(p.buy)}, margin ${Math.round((p.sell-p.buy)/p.sell*100)}%`:''}</small></div><div class="r"><b>${kes(p.sell)}</b><small class="${(p.stock[b]||0)<=5?'lowt':''}">${p.stock[b]||0} in stock</small></div>${m?`<button class="ghost" data-a="edit" data-p="${p.id}">Edit</button>`:''}</li>`).join('')}</ul></section>`}
+function editForm(p){p=p||{name:'',code:U.prefill||'',buy:'',sell:'',stock:{}};return `<label>Name<input id="en" value="${esc(p.name)}"></label><label>Barcode or QR value<span class="scan"><input id="ec" value="${esc(p.code)}"><button class="btn" type="button" data-a="scanfill">Scan</button></span></label><div class="row"><label>Buying price<input id="eb" inputmode="decimal" value="${p.buy}"></label><label>Selling price<input id="es" inputmode="decimal" value="${p.sell}"></label></div><label>Add stock to this branch (now ${p.stock[S.sess.branch]||0})<input id="eq" inputmode="numeric" value="0"></label><small>Past sales keep the prices they were sold at.</small><div class="row"><button class="btn" data-a="save" data-p="${p.id||'new'}">Save product</button><button class="btn ghost" data-a="edit" data-p="${p.id||'new'}">Cancel</button></div>`}
+function repV(){const ss=subState(),pl=ss.pl,al=allowed().map(b=>b.id),per=U.per>pl.days?1:U.per,bf=al.includes(U.bf)?U.bf:'all',t0=sod(now())-(per-1)*DAY;
+ const rows=S.sales.filter(s=>al.includes(s.branch)&&(bf==='all'||s.branch===bf)&&s.ts>=t0);
+ const ctl=`<div class="seg">${[[1,'Today'],[7,'7 days'],[30,'30 days']].map(([v,t])=>`<button data-a="per" data-v="${v}" class="${per===v?'on':''} ${v>pl.days?'lk':''}">${t}</button>`).join('')}</div>${al.length>1?`<div class="seg"><button data-a="bf" data-v="all" class="${bf==='all'?'on':''}">All branches</button>${al.map(b=>`<button data-a="bf" data-v="${b}" class="${bf===b?'on':''}">${esc(brName(b))}</button>`).join('')}</div>`:''}`;
+ if(!rows.length)return ctl+'<section class="card"><h2>Sales report</h2><p class="mut">No sales in this period yet. Make a sale and the report fills in.</p></section>';
+ const T={n:rows.length,r:rows.reduce((x,s)=>x+s.total,0),c:rows.reduce((x,s)=>x+s.cost,0)},pr=T.r-T.c,units=rows.reduce((a,s)=>a+s.lines.reduce((x,l)=>x+l.qty,0),0);
+ const grp=key=>{const o={};rows.forEach(s=>{const k=key(s),x=o[k]||(o[k]={k,n:0,r:0,c:0});x.n++;x.r+=s.total;x.c+=s.cost});return Object.values(o).sort((a,b)=>(b.r-b.c)-(a.r-a.c))};
+ const tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+ const pc=(p,r)=>(r?Math.round(p/r*100):0)+'%',bk=[];
+ if(per===1)for(let h=0;h<24;h++)bk.push({l:h%6===0?h:'',v:rows.filter(s=>new Date(s.ts).getHours()===h).reduce((x,s)=>x+s.total-s.cost,0)});
+ else for(let i=per-1;i>=0;i--){const d=sod(now())-i*DAY;bk.push({l:per<=7?new Date(d).toLocaleDateString('en-KE',{weekday:'narrow'}):(i%5===0?new Date(d).getDate():''),v:rows.filter(s=>s.ts>=d&&s.ts<d+DAY).reduce((x,s)=>x+s.total-s.cost,0)})}
+ const mx=Math.max(1,...bk.map(b=>b.v)),tp={};
+ rows.forEach(s=>s.lines.forEach(l=>{const o=tp[l.pid]||(tp[l.pid]={n:l.name,q:0,r:0,c:0});o.q+=l.qty;o.r+=l.sell*l.qty;o.c+=l.buy*l.qty}));
+ const prods=Object.values(tp).sort((a,b)=>(b.r-b.c)-(a.r-a.c)).slice(0,8),gp=g=>kes(g.r-g.c);
+ return ctl+`<div class="kpis"><div class="kpi big"><small>Net profit</small><span class="num">${kes(pr)}</span><small>Selling price minus buying price on every line, as recorded at the time of sale</small></div><div class="kpi"><small>Revenue</small><span class="num">${kes(T.r)}</span></div><div class="kpi"><small>Cost of goods</small><span class="num">${kes(T.c)}</span></div><div class="kpi"><small>Profit margin</small><span class="num">${pc(pr,T.r)}</span></div><div class="kpi"><small>Average sale</small><span class="num">${kes(T.r/T.n)}</span></div><div class="kpi"><small>Sales</small><span class="num">${T.n}</span></div><div class="kpi"><small>Items sold</small><span class="num">${units}</span></div></div>
+<section class="card"><h2>${per===1?'Profit by hour today':'Profit per day'}</h2><div class="bars" style="gap:${bk.length>14?2:6}px">${bk.map(b=>`<div><i style="height:${Math.max(2,b.v/mx*70)}%" title="${kes(b.v)}"></i>${b.l}</div>`).join('')}</div></section>
+<section class="card"><h2>Products by profit</h2>${tb(['Product','Qty','Revenue','Profit'],prods.map(p=>[esc(p.n),p.q,kes(p.r),kes(p.r-p.c)+'<small>'+pc(p.r-p.c,p.r)+' margin</small>']))}</section>
+<section class="card"><h2>Payment methods</h2>${tb(['Method','Sales','Revenue','Profit'],grp(s=>s.pay.method).map(g=>[g.k==='mpesa'?'M-Pesa':'Cash',g.n,kes(g.r),gp(g)]))}</section>
+${al.length>1&&bf==='all'?`<section class="card"><h2>Branches</h2>${tb(['Branch','Sales','Revenue','Profit'],grp(s=>s.branch).map(g=>[esc(brName(g.k)),g.n,kes(g.r),gp(g)+'<small>'+pc(g.r-g.c,g.r)+' margin</small>']))}</section>`:''}
+<section class="card"><h2>Cashiers</h2>${tb(['Cashier','Sales','Revenue','Profit'],grp(s=>s.by).map(g=>[esc(g.k),g.n,kes(g.r),gp(g)]))}</section>
+`}
+function salesV(){return (S.sess.role==='manager'?repV():'')+salesList()}
+function salesList(){const m=S.sess.role==='manager',al=allowed().map(b=>b.id),b=S.sess.branch;
+ const per=U.per>subState().pl.days?1:U.per,t0=sod(now())-(per-1)*DAY,rows=S.sales.filter(s=>m?al.includes(s.branch)&&(U.bf==='all'||s.branch===U.bf)&&s.ts>=t0:s.branch===b&&s.ts>=sod(now())).sort((a,c)=>c.ts-a.ts).slice(0,40);
+ return `<section class="card"><h2>${m?'Transactions in this period':'Today at '+esc(brName(b))}</h2>${rows.length?`<ul class="lst">${rows.map(s=>`<li style="display:block"><details><summary style="color:inherit;display:flex;gap:8px;margin:0"><span style="flex:1"><b>${kes(s.total)}</b> <span class="tag">${s.pay.method==='mpesa'?'M-Pesa':'Cash'}</span> <span class="tag ${s.synced?'':'w'}">${s.synced?'Synced':'Pending'}</span><small>${fmt(s.ts)}${m?', '+esc(brName(s.branch)):''}</small></span>${m?`<b>+${kes(s.total-s.cost)}</b>`:''}</summary><small style="margin:6px 0">ID ${s.id}${s.pay.ref?'<br>M-Pesa '+s.pay.ref:''}<br>${s.lines.map(l=>`${l.qty} x ${esc(l.name)} at ${kes(l.sell)}${m?' (cost '+kes(l.buy)+')':''}`).join('<br>')}</small></details></li>`).join('')}</ul>`:'<p class="mut">No sales yet. Completed sales appear here.</p>'}</section>`}
+function dashV(){const ss=subState(),pl=ss.pl,al=allowed().map(b=>b.id),per=U.per>pl.days?1:U.per,bf=al.includes(U.bf)?U.bf:'all',t0=sod(now())-(per-1)*DAY;
+ const base=S.sales.filter(s=>al.includes(s.branch)&&(bf==='all'||s.branch===bf)),rows=base.filter(s=>s.ts>=t0);
+ const rev=rows.reduce((a,s)=>a+s.total,0),cost=rows.reduce((a,s)=>a+s.cost,0),pr=rev-cost,pay={cash:0,mpesa:0},tp={};
+ rows.forEach(s=>{pay[s.pay.method]+=s.total;s.lines.forEach(l=>{const o=tp[l.pid]||(tp[l.pid]={n:l.name,q:0,p:0});o.q+=l.qty;o.p+=(l.sell-l.buy)*l.qty})});
+ const top=Object.values(tp).sort((a,b)=>b.p-a.p).slice(0,5),low=[];S.products.forEach(p=>al.forEach(b=>{if((p.stock[b]||0)<=5)low.push(p.name+', '+brName(b)+': '+(p.stock[b]||0)+' left')}));
+ const days=[...Array(7)].map((_,i)=>{const d=sod(now())-(6-i)*DAY;return{l:new Date(d).toLocaleDateString('en-KE',{weekday:'narrow'}),v:base.filter(s=>s.ts>=d&&s.ts<d+DAY).reduce((a,s)=>a+s.total-s.cost,0)}}),mx=Math.max(1,...days.map(d=>d.v));
+ return `<div class="seg">${[[1,'Today'],[7,'7 days'],[30,'30 days']].map(([v,t])=>`<button data-a="per" data-v="${v}" class="${per===v?'on':''} ${v>pl.days?'lk':''}">${t}</button>`).join('')}</div>
+${al.length>1?`<div class="seg"><button data-a="bf" data-v="all" class="${bf==='all'?'on':''}">All branches</button>${al.map(b=>`<button data-a="bf" data-v="${b}" class="${bf===b?'on':''}">${esc(brName(b))}</button>`).join('')}</div>`:''}
+<div class="kpis"><div class="kpi big"><small>Net profit (sales minus cost of goods)</small><span class="num">${kes(pr)}</span></div><div class="kpi"><small>Revenue</small><span class="num">${kes(rev)}</span></div><div class="kpi"><small>Cost of goods</small><span class="num">${kes(cost)}</span></div><div class="kpi"><small>Margin</small><span class="num">${rev?Math.round(pr/rev*100):0}%</span></div><div class="kpi"><small>Sales</small><span class="num">${rows.length}</span></div></div>
+<section class="card"><h2>Payments</h2><div class="split"><i style="width:${rev?pay.cash/rev*100:0}%"></i><i style="width:${rev?pay.mpesa/rev*100:0}%"></i></div><small>Cash ${kes(pay.cash)}. M-Pesa ${kes(pay.mpesa)}.</small></section>
+${pl.days>1?`<section class="card"><h2>Profit, last 7 days</h2><div class="bars">${days.map(d=>`<div><i style="height:${Math.max(2,d.v/mx*70)}%" title="${kes(d.v)}"></i>${d.l}</div>`).join('')}</div></section>`:`<section class="card"><b>Starter shows today only.</b><small>Upgrade to Growth for 7 and 30 day reports and a profit trend.</small></section>`}
+<section class="card"><h2>Top products by profit</h2>${top.length?`<table>${top.map(t=>`<tr><td>${esc(t.n)}</td><td>${t.q} sold</td><td>${kes(t.p)}</td></tr>`).join('')}</table>`:'<p class="mut">No sales in this period.</p>'}</section>
+${pl.cmp?`<section class="card"><h2>Branch comparison</h2><table><tr><th>Branch</th><th>Revenue</th><th>Profit</th></tr>${al.map(b=>{const r=S.sales.filter(s=>s.branch===b&&s.ts>=t0);return `<tr><td>${esc(brName(b))}</td><td>${kes(r.reduce((a,s)=>a+s.total,0))}</td><td>${kes(r.reduce((a,s)=>a+s.total-s.cost,0))}</td></tr>`}).join('')}</table></section>`:''}
+<section class="card"><h2>Low stock</h2>${low.length?low.slice(0,8).map(x=>`<small class="lowt">${esc(x)}</small>`).join(''):'<p class="mut">Everything is above 5 units.</p>'}</section>`}
+function acctV(){const ss=subState(),pend=S.sales.filter(s=>!s.synced).length;
+ return `<section class="card"><h2>Sync</h2><p>${online()?'Connected':'Offline'}. ${pend} waiting to upload, ${Object.keys(S.cloud).length} sales in the cloud, ${S.dups} duplicate uploads blocked by Sale ID.</p><div class="row" style="margin-top:10px"><button class="btn" data-a="sync">Sync now</button><button class="btn ghost" data-a="resend">Resend all (test)</button></div></section>
+<section class="card"><h2>Subscription</h2><p>${ss.pl.n} plan, ${ss.st==='grace'?'expired, '+ss.left+' grace days left':'ends in '+ss.left+' days'}.</p><small>The signed token is cached on this device and checked without internet. After expiry you get ${GRACE} grace days, then the app locks.</small>${planCards(ss.plan)}
+<details><summary>Demo: change expiry</summary><div class="row"><button class="btn ghost" data-a="exp" data-d="3">In 3 days</button><button class="btn ghost" data-a="exp" data-d="-3">Grace</button><button class="btn ghost" data-a="exp" data-d="-10">Locked</button></div></details></section>`}
+/* Scanner: camera + BarcodeDetector (Chrome on Android, Safari 17+); manual entry is the fallback */
+let stream,tick,lastC='',lastT=0,scanFor='',det=null,zx=null;
+const SM=t=>{$('#sm').textContent=t};
+function onCode(c){const md=scanFor;
+ if(md){closeScan();if(md==='fill'){$('#ec').value=c;toast('Code captured')}else{const p=S.products.find(p=>p.code===c);U.edit=p?p.id:'new';U.prefill=p?'':c;$('#bd').innerHTML=bodyV();toast(p?'Add stock to '+p.name:'New code: enter the product details');const q=$('#'+(p?'eq':'en'));if(q){q.focus();q.scrollIntoView({block:'center'})}}return}
+ const p=S.products.find(p=>p.code===c);SM(p?(addItem(p.id,true)?'Added '+p.name:'Out of stock: '+p.name):'Code '+c+' is not in the catalogue')}
+async function decode(src){
+ if(!det&&'BarcodeDetector' in window)det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code']});
+ if(det){const r=await det.detect(src);return r[0]?r[0].rawValue:null}
+ if(window.ZXing){zx=zx||new ZXing.BrowserMultiFormatReader();const c=document.createElement('canvas');c.width=src.videoWidth||src.width;c.height=src.videoHeight||src.height;c.getContext('2d').drawImage(src,0,0);try{return zx.decodeFromCanvas(c).getText()}catch(e){return null}}
+ throw new Error('nodecoder')}
+/* Camera: asks the browser for permission when Scan is tapped. If the page is embedded where the camera is not allowed, the browser shows no prompt, so Take photo is the fallback. */
+async function openScan(){const v=$('#scan video');$('#scan').hidden=false;SM('Asking for camera access...');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){SM('Live camera is not available here. Use Take photo, or type the code.');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play();SM('Point at a barcode or QR code');
+  const loop=async()=>{if(!stream)return;try{const c=await decode(v);if(c){const t=Date.now();if(c!==lastC||t-lastT>1500){lastC=c;lastT=t;onCode(c)}}}catch(e){if(e.message==='nodecoder'){SM('This browser cannot read codes live. Use Take photo or type the code.');return}}tick=setTimeout(loop,250)};loop()
+ }catch(e){SM(e&&e.name==='NotAllowedError'?'Camera permission was refused, or this page is not allowed to ask. Open the link in its own browser tab and allow the camera, tap Retry camera, or use Take photo.':'No usable camera found. Use Take photo or type the code.')}}
+function closeScan(){scanFor='';clearTimeout(tick);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('#scan').hidden=true}
+$('#pf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;SM('Reading photo...');try{const c=await decode(await createImageBitmap(f));c?onCode(c):SM('No barcode found. Fill the frame, hold steady and try again.')}catch(err){SM('Could not read that photo. Type the code instead.')}});
+const REQ=[['Inventory tracking','Stock tab: edit a price or add stock. Quantities drop after each sale.'],['Barcode and QR checkout','Sell tab: tap Scan and point at a barcode, or type 6161100010018.'],['Cash and M-Pesa','Make one sale of each. M-Pesa asks for a phone number and a 10-character code.'],['Accurate profit','Sell an item, change its price in Stock, then open Sales: the old sale keeps its original price and cost.'],['Manager analytics','Overview tab as manager: profit, margin, payment split, top products, low stock.'],['Restricted cashier view','Sign out and sign in as cashier: no costs, profit or settings are visible.'],['Offline and sync','Tap the status pill at the top to go offline, make a sale, then tap it again. The sale uploads once.'],['Subscription tiers','Account tab as manager: switch plans, or use Demo: change expiry to see the grace period and the lock screen.']];
+function rate(el){S.fb.r[el.dataset.i]=el.value;save()}
+function guideV(){const f=S.fb||(S.fb={r:{},note:'',who:''});
+ return `<div class="wrap"><div class="row" style="align-items:center"><h2 style="margin:0">Test guide</h2><button class="btn ghost" style="flex:0 0 90px" data-a="gclose">Close</button></div><p class="mut">Try each item, then rate it. Your ratings stay on this device until you copy the summary at the bottom.</p>
+${REQ.map((q,i)=>`<section class="card"><b>${q[0]}</b><small style="margin:2px 0 8px">${q[1]}</small><select data-i="${i}" onchange="rate(this)"><option value="">Not tried</option>${['Meets my needs','Partly','Missing'].map(o=>`<option ${f.r[i]===o?'selected':''}>${o}</option>`).join('')}</select></section>`).join('')}
+<section class="card"><label>Your name and business<input value="${esc(f.who)}" oninput="S.fb.who=this.value;save()"></label><label style="margin-top:8px">What is missing or should change?<textarea rows="4" oninput="S.fb.note=this.value;save()">${esc(f.note)}</textarea></label><button class="btn" style="margin-top:10px" data-a="gsum">Create summary to send</button><textarea id="fout" rows="9" hidden readonly style="margin-top:10px"></textarea><button class="btn ghost" id="fcopy" data-a="gcopy" hidden style="margin-top:8px">Copy summary</button></section>
+<button class="btn ghost" data-a="greset">Reset sample data</button></div>`}
+/* Actions */
+const A={
+ role(d,b){L.role=d.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
+ login(){const nm=$('#ln').value.trim(),pin=$('#lp').value;if(!nm)return toast('Enter your name');if(pin!==(L.role==='manager'?'1234':'0000'))return toast('Wrong PIN');
+  S.sess={role:L.role,name:nm,branch:$('#lb').value};U.tab=L.role==='manager'?'dash':'sell';save();render()},
+ logout(){S.sess=null;save();render()},
+ tab(d){if(tabs().some(t=>t[0]===d.t)){U.tab=d.t;U.edit=null;U.prefill='';render()}},
+ net(){S.online=!S.online;save();if(S.sess)updHd();else render();toast(S.online?'Back online':'Offline mode (demo)');doSync();if(subState().st==='locked')render()},
+ sync(){const n=sync();toast(n?n+' synced':online()?'Nothing to sync':'You are offline');updHd();$('#bd').innerHTML=bodyV()},
+ resend(){if(!online())return toast('You are offline');S.sales.forEach(push);save();toast('Cloud kept '+Object.keys(S.cloud).length+' sales, duplicates blocked');$('#bd').innerHTML=bodyV()},
+ scan(){scanFor='';openScan()},scanfill(){scanFor='fill';openScan()},scanstock(){scanFor='stock';openScan()},closeScan,retryCam(){const m=scanFor;closeScan();scanFor=m;openScan()},quick(d){S.sess={role:d.v,name:d.v==='manager'?'Demo manager':'Demo cashier',branch:allowed()[0].id};U.tab=d.v==='manager'?'dash':'sell';save();render()},
+ gopen(){const g=$('#guide');g.innerHTML=guideV();g.hidden=false},gclose(){$('#guide').hidden=true},
+ gsum(){const f=S.fb,o=$('#fout');o.value='DukaLedger demo feedback\nFrom: '+(f.who||'(no name)')+'\n\n'+REQ.map((q,i)=>q[0]+': '+(f.r[i]||'Not tried')).join('\n')+'\n\nNotes: '+(f.note||'None');o.hidden=false;$('#fcopy').hidden=false;o.select()},
+ gcopy(){const o=$('#fout');o.select();try{navigator.clipboard.writeText(o.value).then(()=>toast('Copied'),()=>toast('Select the text and copy it'))}catch(e){toast('Select the text and copy it')}},
+ greset(d,b){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to reset the sample data';return}const fb=S.fb;S=seed();S.fb=fb;save();$('#guide').hidden=true;render();toast('Demo reset')},
+ add(d){addItem(d.p);const q=$('#q');q&&q.focus()},
+ inc(d){const l=S.cart.find(x=>x.pid===d.p);if(!l)return;const q=l.qty+ +d.d;if(q<1)S.cart=S.cart.filter(x=>x!==l);else if(q>(prod(d.p).stock[S.sess.branch]||0))return toast('Not enough stock');else l.qty=q;save();updCart()},
+ pm(d,b){U.pm=d.v;$('#pc').hidden=d.v!=='cash';$('#pm').hidden=d.v!=='mpesa';b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
+ pay,
+ per(d){if(+d.v>subState().pl.days)return toast('Upgrade to Growth for 7 and 30 day reports');U.per=+d.v;render()},
+ bf(d){U.bf=d.v;render()},
+ edit(d){U.prefill='';U.edit=U.edit===d.p?null:d.p;$('#bd').innerHTML=bodyV()},
+ save(d){if(S.sess.role!=='manager')return;const n=$('#en').value.trim(),c=$('#ec').value.trim(),b=+$('#eb').value,s=+$('#es').value,q=Math.max(0,parseInt($('#eq').value)||0);
+  if(!n||!c||!(b>=0)||!(s>0))return toast('Fill in name, code and prices');if(S.products.some(p=>p.code===c&&p.id!==d.p))return toast('Another product uses that code');
+  let p=d.p==='new'?null:prod(d.p);if(!p){p={id:'p'+Date.now().toString(36),stock:{}};S.products.push(p)}
+  Object.assign(p,{name:n,code:c,buy:b,sell:s});p.stock[S.sess.branch]=(p.stock[S.sess.branch]||0)+q;U.edit=null;U.prefill='';save();$('#bd').innerHTML=bodyV();toast('Product saved')},
+ renew(d){if(!online())return toast('Go online to renew');S.token=mint(d.p,Date.now()+30*DAY);S.seen=Math.max(S.seen||0,Date.now());if(S.sess&&!allowed().some(b=>b.id===S.sess.branch))S.sess.branch=allowed()[0].id;if(!allowed().some(b=>b.id===U.bf))U.bf='all';save();render();toast(PLANS[d.p].n+' active for 30 days')},
+ exp(d){const t=readTok(S.token);S.token=mint(t?t.plan:'growth',Date.now()+ +d.d*DAY);S.seen=0;save();render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset,b)});
+document.addEventListener('change',e=>{if(e.target.id==='brsel'){S.sess.branch=e.target.value;save();render()}});
+render();doSync();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
